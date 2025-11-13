@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Գլխավոր | Գրքերի գրադարան{% endblock %}
+
+{% block content %}
+<section class="books-list">
+    <h2>Բոլոր գրքերը</h2>
+    {% if books %}
+        <div class="books-grid">
+            {% for book in books %}
+                <article class="book-card">
+                    <a class="book-card__link" href="{% url 'book_detail' book.pk %}">
+                        <div class="book-card__header">
+                            <h3>{{ book.title }}</h3>
+                            <span class="badge">{{ book.genre }}</span>
+                        </div>
+                        <p class="book-card__meta">
+                            <span>Հեղինակ՝ {{ book.author }}</span>
+                            <span>Տարի՝ {{ book.published_year }}</span>
+                        </p>
+                        <div class="book-card__footer">
+                            <span class="book-card__reviews">Կարծիքներ՝ {{ book.review_set.count }}</span>
+                            <strong>Մանրամասն</strong>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Գրքեր չեն գտնվել։</p>
+    {% endif %}
+</section>
+    <hr>
+<section class="summary">
+    <h2>Ամփոփում</h2>
+    <p>Գրքերի ընդհանուր քանակը՝ <strong>{{ total_books }}</strong></p>
+    <p>Բոլոր գրքերի միջին գնահատականը՝
+        <strong>
+            {% if average_rating %}
+                {{ average_rating }}
+            {% else %}
+                Տվյալներ չկան
+            {% endif %}
+        </strong>
+    </p>
+</section>
+{% endblock %}

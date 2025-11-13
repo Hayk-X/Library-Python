@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Կապ | Գրքերի գրադարան{% endblock %}
+
+{% block content %}
+<section class="contact-card">
+    <h2>Կապվեք մեզ հետ</h2>
+    <p class="muted">Լրացրեք ձևը՝ նամակ ուղարկելու համար։ բոլոր դաշտերը պարտադիր են։</p>
+
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-field">
+            <label for="id_name">{{ form.name.label }}</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-field">
+            <label for="id_email">{{ form.email.label }}</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+        <div class="form-field">
+            <label for="id_message">{{ form.message.label }}</label>
+            {{ form.message }}
+            {{ form.message.errors }}
+        </div>
+        <button type="submit" class="btn-primary">Ուղարկել նամակ</button>
+    </form>
+</section>
+{% endblock %}

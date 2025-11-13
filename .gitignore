@@ -1,0 +1,67 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Django stuff ---
+*.log
+*.pot
+*.pyc
+media/
+staticfiles/
+
+# --- Environment variables ---
+.env
+.env.*
+*.env
+
+# --- VS Code ---
+.vscode/
+
+# --- PyCharm ---
+.idea/
+
+# --- Migrations cache ---
+*/migrations/__pycache__/
+*.pyc
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Coverage / testing ---
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# --- MyPy / Pyre / Ruff ---
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+
+# --- Local settings ---
+local_settings.py
+
+# --- Docker ---
+*.pid
+*.seed
+*.pid.lock
+
+# --- Backup / temp files ---
+*.bak
+*.swp
+*.tmp
+~$
+

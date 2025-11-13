@@ -1,0 +1,528 @@
+:root {
+    --dark: #0f172a;
+    --dark-soft: #1f2937;
+    --accent: #f97316;
+    --accent-soft: #fb923c;
+    --light: #f8fafc;
+    --shadow: rgba(15, 23, 42, 0.12);
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 30%, #ffffff 100%);
+    color: #0f172a;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.site-header {
+    background: radial-gradient(circle at top left, var(--dark-soft), var(--dark));
+    color: #fff;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: 0.03em;
+}
+
+.site-title a {
+    color: inherit;
+}
+
+.site-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.site-nav a {
+    color: #e2e8f0;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 232, 240, 0.25);
+    background: rgba(15, 23, 42, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.site-nav a:hover {
+    background: rgba(249, 115, 22, 0.25);
+    border-color: rgba(249, 115, 22, 0.45);
+    transform: translateY(-2px);
+}
+
+.content {
+    flex: 1;
+    width: min(1100px, 92vw);
+    margin: 2.5rem auto;
+    padding: 0 0 4rem;
+}
+
+.books-list h2,
+.summary h2,
+.detail-header h2 {
+    margin-top: 0;
+    color: var(--dark);
+}
+
+.books-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.book-card {
+    background: linear-gradient(160deg, #ffffff 0%, #f8fafc 60%, #e0f2fe 100%);
+    border-radius: 18px;
+    padding: 0;
+    box-shadow: 0 15px 35px var(--shadow);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 22px 45px rgba(15, 23, 42, 0.18);
+}
+
+.book-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    gap: 1.1rem;
+}
+
+.book-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.book-card__header h3 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.badge {
+    align-self: flex-start;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    color: #fff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.book-card__meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.book-card__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.book-card__footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.book-card__footer strong {
+    color: var(--dark);
+}
+
+.book-card__reviews {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.summary,
+.detail-sidebar {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.site-footer {
+    background: var(--dark);
+    color: #cbd5f5;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #e0f2fe, #ddd6fe);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 12px 30px var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.detail-header h2 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.detail-meta {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+    color: #1f2937;
+}
+
+.detail-layout {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    margin-bottom: 3rem;
+}
+
+.detail-body {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+.detail-body p {
+    margin-top: 0;
+}
+
+.detail-sidebar h3 {
+    margin-top: 0;
+}
+
+.reviews-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.review-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border-left: 4px solid var(--accent);
+}
+
+.review-card strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+.review-card .rating {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.back-link::before {
+    content: "<-";
+}
+
+.genre-picker {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 12px 30px var(--shadow);
+    margin-bottom: 2.5rem;
+}
+
+.genre-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.genre-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(79, 70, 229, 0.85));
+    color: #e2e8f0;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+}
+
+.genre-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 32px rgba(15, 23, 42, 0.35);
+}
+
+.genre-card.is-active {
+    outline: 2px solid var(--accent);
+    box-shadow: 0 18px 32px rgba(249, 115, 22, 0.35);
+}
+
+.genre-card__label {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.genre-card__slug {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(226, 232, 240, 0.7);
+}
+
+.messages {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.messages li {
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+}
+
+.messages li.success {
+    background: rgba(34, 197, 94, 0.18);
+    color: #047857;
+}
+
+.messages li.error {
+    background: rgba(248, 113, 113, 0.18);
+    color: #b91c1c;
+}
+
+.contact-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 15px 35px var(--shadow);
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    background: rgba(255, 255, 255, 0.9);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    outline: none;
+}
+
+.form-field .errorlist {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+}
+
+.chat-wrapper {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.chat-header {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+.chat-window {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.chat-messages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.chat-bubble {
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    max-width: 80%;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.chat-bubble--user {
+    margin-left: auto;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.85), rgba(251, 146, 60, 0.9));
+    color: #fff;
+}
+
+.chat-bubble--staff {
+    margin-right: auto;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.chat-bubble__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 0.45rem;
+    opacity: 0.75;
+}
+
+.chat-bubble__text {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.chat-form {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+.form-field.is-hidden {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-sidebar {
+        order: -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .content {
+        width: 94vw;
+        margin: 2rem auto;
+    }
+
+    .book-card__link {
+        padding: 1.25rem;
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-bubble {
+        max-width: 100%;
+    }
+}
+

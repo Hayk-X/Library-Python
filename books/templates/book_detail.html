@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | Գրքերի գրադարան{% endblock %}
+
+{% block content %}
+<a href="{% url 'main_page' %}" class="back-link">Վերադառնալ գլխավոր էջ</a>
+
+<section class="detail-header">
+    <h2>{{ book.title }}</h2>
+    <div class="badge">{{ book.genre }}</div>
+    <div class="detail-meta">
+        <span>Հեղինակ՝ <strong>{{ book.author }}</strong></span>
+        <span>Հրատարակման տարի՝ <strong>{{ book.published_year }}</strong></span>
+    </div>
+</section>
+
+<section class="detail-layout">
+    <div class="detail-body">
+        <h3>Գրքի մասին</h3>
+        <p>Այս էջը ներկայացնում է «{{ book.title }}» գրքի հիմնական տվյալները։ Կարող եք կարդալ ընթերցողների կարծիքները և կիսվել Ձեր գնահատականով զարգացման ընթացքում։</p>
+        <p>Ժանրը՝ <strong>{{ book.genre }}</strong>. Գիրքը անմիջականորեն հասանելի է գրադարանում և կարող է համալրվել լրացուցիչ տեղեկատվությամբ կամ թվային բովանդակությամբ ըստ կարիքի։</p>
+    </div>
+
+    <aside class="detail-sidebar">
+        <h3>Ակտիվություն</h3>
+        <p>Կարծիքների քանակը՝ <strong>{{ total_reviews }}</strong></p>
+        <p>Միջին գնահատականը՝
+            <strong>
+                {% if average_rating %}
+                    {{ average_rating }}
+                {% else %}
+                    Տվյալներ չկան
+                {% endif %}
+            </strong>
+        </p>
+    </aside>
+</section>
+
+<section class="detail-reviews">
+    <h3>Ընթերցողների կարծիքները</h3>
+    {% if reviews %}
+        <ul class="reviews-list">
+            {% for review in reviews %}
+                <li class="review-card">
+                    <strong>{{ review.reviewer_name }}</strong>
+                    <div class="rating">Գնահատական՝ {{ review.rating }}</div>
+                    <p>{{ review.comment }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">Այս գրքի համար կարծիքներ դեռ չկան։</p>
+    {% endif %}
+</section>
+{% endblock %}

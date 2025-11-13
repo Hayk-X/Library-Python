@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Օնլայն օգնական | Գրքերի գրադարան{% endblock %}
+
+{% block content %}
+<section class="chat-wrapper">
+    <div class="chat-header">
+        <h2>Օնլայն օգնական</h2>
+        <p class="muted">Գրեք Ձեր հարցերը և սպասեք պատասխանին։ Մենք կտեղեկացնենք, sobald աշխատակիցը պատասխան թողնի։</p>
+    </div>
+
+    <div class="chat-window">
+        {% if chat_messages %}
+            <ul class="chat-messages">
+                {% for msg in chat_messages %}
+                    <li class="chat-bubble {% if msg.is_staff %}chat-bubble--staff{% else %}chat-bubble--user{% endif %}">
+                        <div class="chat-bubble__meta">
+                            <span class="chat-bubble__author">{{ msg.author_name }}</span>
+                            <span class="chat-bubble__time">{{ msg.created_at|date:"H:i d.m.Y" }}</span>
+                        </div>
+                        <p class="chat-bubble__text">{{ msg.content|linebreaksbr }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">Դեռ հաղորդագրություններ չկան։ Սկսեք զրույցը՝ գրելով առաջին հաղորդագրությունը։</p>
+        {% endif %}
+    </div>
+
+    <section class="chat-form">
+        <h3>Նոր հաղորդագրություն</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-field{% if visitor_name %} is-hidden{% endif %}">
+                <label for="id_name">{{ form.name.label }}</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+            <div class="form-field">
+                <label for="id_message">{{ form.message.label }}</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+            <button type="submit" class="btn-primary">Ուղարկել</button>
+        </form>
+    </section>
+</section>
+{% endblock %}

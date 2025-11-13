@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Գրքերի գրադարան{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="site-title"><a href="{% url 'main_page' %}">Գրքերի գրադարան</a></h1>
+        <nav class="site-nav">
+            <a href="{% url 'main_page' %}">Բոլոր գրքերը</a>
+            <a href="{% url 'books_after_2000' %}">2000-ից հետո</a>
+            <a href="{% url 'books_high_rating' %}">Վարկանիշ &gt; 9</a>
+            <a href="{% url 'genre_browser' %}">Ժանրի ընտրություն</a>
+            <a href="{% url 'contact' %}">Կապ</a>
+            <a href="{% url 'chat_assistant' %}">Օնլայն օգնական</a>
+        </nav>
+    </header>
+    <main class="content">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>&copy; {% now "Y" %} Գրքերի գրադարան</p>
+    </footer>
+</body>
+</html>
+

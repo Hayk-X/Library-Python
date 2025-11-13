@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Ժանրի ընտրություն | Գրքերի գրադարան{% endblock %}
+
+{% block content %}
+<section class="genre-picker">
+    <h2>Ընտրեք Ձեր նախընտրած ժանրը</h2>
+    <p class="muted">Սեղմեք ժանրի վրա կամ ընտրեք այն ցանկից, և կտեսնեք համապատասխան գրքերը։</p>
+
+    {% if genres %}
+        <div class="genre-grid">
+            {% for item in genres %}
+                <a href="{% url 'genre_browser' %}?genre={{ item.slug }}" class="genre-card{% if selected_slug == item.slug %} is-active{% endif %}">
+                    <span class="genre-card__label">{{ item.label }}</span>
+                    <span class="genre-card__slug">{{ item.slug }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Ժանրերի ցանկը դեռևս դատարկ է։</p>
+    {% endif %}
+</section>
+
+{% if selected_label %}
+<section class="books-list">
+    <h2>Գրքեր «{{ selected_label }}» ժանրից</h2>
+    {% if books %}
+        <div class="books-grid">
+            {% for book in books %}
+                <article class="book-card">
+                    <a class="book-card__link" href="{% url 'book_detail' book.pk %}">
+                        <div class="book-card__header">
+                            <h3>{{ book.title }}</h3>
+                            <span class="badge">{{ book.genre }}</span>
+                        </div>
+                        <p class="book-card__meta">
+                            <span>Հեղինակ՝ {{ book.author }}</span>
+                            <span>Տարի՝ {{ book.published_year }}</span>
+                        </p>
+                        <div class="book-card__footer">
+                            <span class="book-card__reviews">Կարծիքներ՝ {{ book.review_set.count }}</span>
+                            <strong>Մանրամասն</strong>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Ընտրված ժանրի համար գրքեր չեն գտնվել։</p>
+    {% endif %}
+</section>
+{% elif selected_slug %}
+    <p class="muted">Ընտրված ժանրը չի գտնվել։ Փորձեք ևս մեկ անգամ։</p>
+{% endif %}
+{% endblock %}
